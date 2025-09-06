@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block statics %}
+		<link rel="stylesheet" href="{% static 'css/job_list.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+    <div class="jobportal-container">
+    <!-- Search and Filters Section -->
+    <section class="jobportal-search-section">
+        <div class="jobportal-search-header">
+            <h1>Find Your Dream Job</h1>
+            <p>Browse through our latest job openings and find the perfect match for your skills</p>
+        </div>
+
+        <form method="get" class="jobportal-search-form">
+            <div class="jobportal-search-bar">
+                <input type="text"
+                       name="q"
+                       value="{{ search_query }}"
+                       class="jobportal-search-input"
+                       placeholder="Job title, keywords, or company">
+                <button type="submit" class="jobportal-search-btn">Search</button>
+            </div>
+
+           <div class="jobportal-filters">
+    <div class="jobportal-filter-group">
+        <label class="jobportal-filter-label">Location</label>
+        <select name="location" class="jobportal-filter-select">
+            <option value="">Any Location</option>
+            {% for loc in locations %}
+                <option value="{{ loc }}" {% if location == loc %}selected{% endif %}>
+                    {{ loc }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="jobportal-filter-group">
+        <label class="jobportal-filter-label">Company</label>
+        <select name="company" class="jobportal-filter-select">
+            <option value="">Any Company</option>
+            {% for comp in companies %}
+                <option value="{{ comp }}" {% if company == comp %}selected{% endif %}>
+                    {{ comp }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="jobportal-filter-group">
+        <label class="jobportal-filter-label">Job Type</label>
+        <select name="contract_type" class="jobportal-filter-select">
+            <option value="">Any Type</option>
+            {% for ctype in contract_types %}
+                <option value="{{ ctype }}" {% if contract_type == ctype %}selected{% endif %}>
+                    {{ ctype }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+
+</div>
+        </form>
+    </section>
+
+    <!-- Job Listings -->
+    <section class="jobportal-listings">
+        {% if jobs %}
+            {% for job in jobs %}
+                <div class="jobportal-job-card">
+                    <div class="jobportal-job-info">
+                        {% if job.featured %}
+                            <span class="jobportal-featured-badge">Featured</span>
+                        {% endif %}
+                        <h3 class="jobportal-job-title">{{ job.title }}</h3>
+                        <p class="jobportal-company-info">
+                            {{ job.company }} - {{ job.location }}
+                        </p>
+                        <div class="jobportal-job-tags">
+                            {% if job.contract_type %}
+                                <span class="jobportal-job-tag">{{ job.contract_type }}</span>
+                            {% endif %}
+                            {% if job.salary %}
+                                <span class="jobportal-job-tag">{{ job.salary }}</span>
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'job_detail' job.id %}" class="jobportal-view-btn">View Details</a>
+                    </div>
+                    {% if job.image %}
+                        <img src="{{ job.image.url }}" alt="{{ job.title }}" class="jobportal-job-image">
+                    {% else %}
+                        <img src="{% static 'images/default-job.png' %}" alt="{{ job.title }}" class="jobportal-job-image">
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="jobportal-no-jobs">
+                <p>No job listings available.</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+        <div class="jobportal-pagination">
+            <ul class="jobportal-pagination-list">
+                {% if page_obj.has_previous %}
+                    <li class="jobportal-pagination-item">
+                        <a href="?page={{ page_obj.previous_page_number }}&q={{ search_query }}&location={{ location }}&contract_type={{ contract_type }}&experience={{ experience }}&salary_range={{ salary_range }}">
+                            &laquo;
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% for num in paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="jobportal-pagination-item jobportal-pagination-active">
+                            <a href="#">{{ num }}</a>
+                        </li>
+                    {% else %}
+                        <li class="jobportal-pagination-item">
+                            <a href="?page={{ num }}&q={{ search_query }}&location={{ location }}&contract_type={{ contract_type }}&experience={{ experience }}&salary_range={{ salary_range }}">
+                                {{ num }}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <li class="jobportal-pagination-item">
+                        <a href="?page={{ page_obj.next_page_number }}&q={{ search_query }}&location={{ location }}&contract_type={{ contract_type }}&experience={{ experience }}&salary_range={{ salary_range }}">
+                            &raquo;
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
+</div>
+
+
+{% endblock %}

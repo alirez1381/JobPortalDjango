@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+{% block statics %}
+	<link rel="stylesheet" href="{% static 'css/profile_edit.css' %}" />
+{% endblock %}
+
+{% block content %}
+<main>
+    <div class="edit-profile-container">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+         <div class="edit-content">
+            <div class="edit-header">
+                <h1 class="edit-title">Edit Profile</h1>
+                <button type="submit" class="save-btn">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="edit-section">
+                <h2 class="section-title"><i class="fas fa-camera"></i> Profile Photo</h2>
+                <div class="form-group">
+                    {% if profile.image %}
+                        <img src="{{ profile.image.url }}" alt="{{ request.user.get_full_name }}" class="profile-img">
+                    {% else %}
+                        <img src="https://via.placeholder.com/150" alt="No Photo" class="profile-img">
+                    {% endif %}
+                    {{ form.image }}
+                </div>
+            </div>
+
+            <!-- Resume -->
+            <div class="edit-section">
+                <h2 class="section-title"><i class="fas fa-file-pdf"></i> Resume</h2>
+                <div class="form-group">
+                    {{ form.resume }}
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="edit-section">
+                <h2 class="section-title"><i class="fas fa-user"></i> Personal Information</h2>
+                <div class="form-grid">
+                        <div class="form-group">
+                        <label class="form-label"><i class="fas fa-user"></i> First name</label>
+                        {{ form.first_name }}
+                    </div>
+                        <div class="form-group">
+                        <label class="form-label"><i class="fas fa-user"></i> Last name</label>
+                        {{ form.last_name }}
+                    </div>
+                   <div class="form-group">
+                        <label class="form-label"><i class="fas fa-phone"></i> Phone</label>
+                        {{ form.phone }}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-map-marker-alt"></i> Location</label>
+                        {{ form.location }}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-globe"></i> Languages</label>
+                        {{ form.languages }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Me -->
+            <div class="edit-section">
+                <h2 class="section-title"><i class="fas fa-file-alt"></i> About Me</h2>
+                <div class="form-group">
+                    {{ form.bio }}
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="edit-section">
+                <h2 class="section-title"><i class="fas fa-star"></i> Skills & Expertise</h2>
+                <div class="form-group">
+                    {{ form.skills }}
+                </div>
+            </div>
+
+            <!-- Extra Fields -->
+            <div class="edit-section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Experience</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Years of Experience</label>
+                        {{ form.years_experience }}
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Projects</label>
+                        {{ form.projects_count }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="edit-section">
+                <h2 class="section-title"><i class="fas fa-link"></i> Social Links</h2>
+                <div class="form-group">
+                    <label class="form-label">linkedin </label>
+                    <div class="form-group">{{ form.linkedin }}</div>
+                    <label class="form-label">dribbble </label>
+                    <div class="form-group">{{ form.dribbble }}</div>
+                    <label class="form-label">behance </label>
+                    <div class="form-group">{{ form.behance }}</div>
+                    <label class="form-label">twitter</label>
+                    <div class="form-group">{{ form.twitter }}</div>
+                </div>
+            </div>
+
+            <!-- Form Errors -->
+            {% if form.errors %}
+            <div class="form-errors">
+                {{ form.errors }}
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button type="submit" class="action-btn primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a href="" class="action-btn secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+         </div>
+        </form>
+    </div>
+</main>
+{% endblock %}
+
+
+{% block scripts %}
+
+{% endblock %}

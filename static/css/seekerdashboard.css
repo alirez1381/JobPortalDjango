@@ -1,0 +1,325 @@
+:root {
+    --primary: #4f46e5;
+    --primary-light: #6366f1;
+    --primary-very-light: #eef2ff;
+    --secondary: #10b981;
+    --secondary-light: #ecfdf5;
+    --accent: #f59e0b;
+    --accent-light: #fffbeb;
+    --danger: #ef4444;
+    --danger-light: #fef2f2;
+    --dark: #1f2937;
+    --light: #f9fafb;
+    --gray: #9ca3af;
+    --border: #e5e7eb;
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                   0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Dashboard Styles */
+.seeker-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.seeker-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.seeker-title i {
+    color: var(--primary);
+    background: var(--primary-very-light);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seeker-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.seeker-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s;
+}
+
+.seeker-card:hover {
+    transform: translateY(-5px);
+}
+
+.seeker-card div {
+    font-size: 0.95rem;
+    color: var(--gray);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.seeker-card h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.seeker-btn {
+    background: var(--primary);
+    color: white;
+    padding: 0.9rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 4px 6px rgba(79, 70, 229, 0.3);
+}
+
+.seeker-btn:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(79, 70, 229, 0.4);
+}
+
+.seeker-section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 2.5rem 0 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dark);
+}
+
+.seeker-section-title i {
+    color: var(--primary);
+}
+
+/* Applications Table */
+.seeker-applications-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+}
+
+.seeker-table-header {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.seeker-search-box {
+    position: relative;
+    flex: 1;
+    max-width: 300px;
+}
+
+.seeker-search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.seeker-search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+}
+
+.seeker-filter-select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    margin-left: 1rem;
+}
+
+.seeker-applications-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.seeker-applications-table thead {
+    background: var(--primary-very-light);
+}
+
+.seeker-applications-table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--dark);
+    border-bottom: 2px solid var(--border);
+}
+
+.seeker-applications-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+}
+
+.seeker-applications-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.seeker-applications-table td {
+    padding: 1rem;
+    color: var(--dark);
+}
+
+.seeker-job-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.seeker-job-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.seeker-job-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.seeker-job-title {
+    font-weight: 500;
+}
+
+.seeker-job-company {
+    font-size: 0.85rem;
+    color: var(--gray);
+}
+
+.seeker-status-badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.seeker-status-pending {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.seeker-status-accepted {
+    background: var(--secondary-light);
+    color: var(--secondary);
+}
+
+.seeker-status-rejected {
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.seeker-favorites-btn {
+    background: var(--primary-very-light);
+    color: var(--primary);
+    padding: 0.9rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.seeker-favorites-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.seeker-empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+}
+
+.seeker-empty-state p {
+    color: var(--gray);
+    margin-bottom: 1rem;
+}
+
+.seeker-empty-state p:first-child {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .seeker-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .seeker-table-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .seeker-search-box {
+        max-width: 100%;
+    }
+
+    .seeker-filter-select {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .seeker-applications-table {
+        display: block;
+        overflow-x: auto;
+    }
+}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1 class="title">Post a job</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="id_title">Job title</label>
+        {{ form.title }}
+
+        <label for="id_description">Full description</label>
+        {{ form.description }}
+
+        <label for="id_contract_type">Job type</label>
+        {{ form.contract_type }}
+
+        <label for="id_location">Location</label>
+        {{ form.location }}
+
+        <label for="id_salary">Salary range</label>
+        {{ form.salary }}
+
+        <label for="id_requirements">Required skills</label>
+        {{ form.requirements }}
+
+        <label for="id_experience_level">Experience level</label>
+        <!-- if you want: make this a ChoiceField in Job model + form -->
+        <select name="experience_level" id="id_experience_level">
+            <option value="">Select</option>
+            <option value="entry">Entry</option>
+            <option value="mid">Mid</option>
+            <option value="senior">Senior</option>
+        </select>
+
+        <label for="id_company_name">Company name</label>
+        <!-- If company_name is stored in Job model -->
+        {{ form.company_name }}
+
+        <label for="id_website">Website (optional)</label>
+        {{ form.website }}
+
+        <label for="id_contact_email">Contact email</label>
+        {{ form.contact_email }}
+
+        <label for="id_image">Upload Company Logo (optional)</label>
+        {{ form.image }}
+
+        <button type="submit" class="submit-btn">Post job</button>
+    </form>
+</div>
+{% endblock %}

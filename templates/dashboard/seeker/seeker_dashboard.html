@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block statics %}
+	<link rel="stylesheet" href="{% static 'css/seekerdashboard.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="seeker-container">
+    <h1 class="seeker-title">
+        <i class="fas fa-user-circle"></i> Welcome back, {{ request.user.get_full_name|default:request.user.username }}!
+    </h1>
+
+    <!-- Stats -->
+    <div class="seeker-stats">
+        <div class="seeker-card">
+            <div><i class="fas fa-paper-plane"></i> Total Applications Sent</div>
+            <h2>{{ applications.count }}</h2>
+        </div>
+        <div class="seeker-card">
+            <div><i class="fas fa-clock"></i> Pending Applications</div>
+            <h2>{{ pending_applications }}</h2>
+        </div>
+        <div class="seeker-card">
+            <div><i class="fas fa-check-circle"></i> Accepted Applications</div>
+            <h2>{{ accepted_applications }}</h2>
+        </div>
+        <div class="seeker-card">
+            <div><i class="fas fa-times-circle"></i> Rejected Applications</div>
+            <h2>{{ rejected_applications }}</h2>
+        </div>
+    </div>
+
+    <button class="seeker-btn" onclick="location.href='{% url 'job-list' %}'">
+        <i class="fas fa-briefcase"></i> Apply for Jobs
+    </button>
+
+    <!-- Applications Table -->
+    <div class="seeker-section-title">
+        <i class="fas fa-history"></i> My Applications
+    </div>
+
+    {% if applications %}
+    <div class="seeker-applications-container">
+        <div class="seeker-table-header">
+
+
+            <select class="seeker-filter-select" id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="accepted">Accepted</option>
+                <option value="rejected">Rejected</option>
+            </select>
+        </div>
+
+        <table class="seeker-applications-table">
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Application Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>
+                        <div class="seeker-job-info">
+                            {% if app.job.image %}
+                                <img src="{{ app.job.image.url }}" alt="{{ app.job.company }}" class="seeker-job-image">
+                            {% else %}
+                                <img src="{% static 'images/default-job.png' %}" alt="{{ app.job.company }}" class="seeker-job-image">
+                            {% endif %}
+                            <div class="seeker-job-details">
+                                <span class="seeker-job-title">{{ app.job.title }}</span>
+                                <span class="seeker-job-company">{{ app.job.company }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ app.job.company }}</td>
+                    <td>{{ app.applied_at|date:"M d, Y" }}</td>
+                    <td>
+                        <span class="seeker-status-badge seeker-status-{{ app.status }}">
+                            {{ app.get_status_display }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="seeker-empty-state">
+        <p>No applications submitted yet</p>
+        <p>Click "Apply for Jobs" above to get started</p>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const tableRows = document.querySelectorAll('.seeker-applications-table tbody tr');
+
+        // Search filter
+        searchInput.addEventListener('input', function() {
+            const searchText = this.value.toLowerCase();
+            tableRows.forEach(row => {
+                const jobTitle = row.querySelector('.seeker-job-title').textContent.toLowerCase();
+                const company = row.querySelector('.seeker-job-company').textContent.toLowerCase();
+                row.style.display = (jobTitle.includes(searchText) || company.includes(searchText)) ? '' : 'none';
+            });
+        });
+
+        // Status filter
+     statusFilter.addEventListener('change', function() {
+    const status = this.value; // "pending", "reviewed", "accepted", etc.
+    tableRows.forEach(row => {
+        const badge = row.querySelector('.seeker-status-badge');
+        if (status === 'all' || badge.classList.contains(`seeker-status-${status}`)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+    });
+</script>
+{% endblock %}

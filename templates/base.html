@@ -1,0 +1,160 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>پرتال هوشمند کاریابی</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    {% block statics %}
+
+    {% endblock %}
+</head>
+
+<body>
+<div class="navbar">
+
+    <header class="navbar-header">
+            <div class="navbar-logo-container">
+                <div class="navbar-logo">SP</div>
+                <div class="navbar-logo-text">SnatePortal</div>
+            </div>
+    <div class="navbar-right-side">
+  {% if request.user.is_seeker %}
+      <nav class= "navbar-nav">
+          <a href="{% url 'home' %}">Home</a>
+           <a href="{% url 'seeker_dashboard' %}">Dashboard</a>
+            <a href="{% url 'job-list' %}">Job Opportunities</a>
+       </nav>
+  {% endif %}
+   {% if request.user.is_employer %}
+       <nav class= "navbar-nav">
+       <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'employer_dashboard' %}">Dashboard</a>
+         <a href="{% url 'job-list' %}">Job Opportunities</a>
+       </nav>
+  {% endif %}
+
+
+{% if user.is_authenticated %}
+    <div class="navbar-user-profile" id="loggedInState">
+        <a href="{% url 'profile-edit' %}" class="navbar-profile-link">
+            {% if user.profile.image %}
+                <img src="{{ user.profile.image.url }}" alt="User Avatar" class="navbar-avatar">
+            {% else %}
+                <img src="https://placehold.co/600x400" alt="User Avatar" class="navbar-avatar">
+            {% endif %}
+            <span class="navbar-username">{{ user.username }}</span>
+        </a>
+
+        <button class="navbar-logout-btn" title="Logout" onclick="location.href='{% url 'logout' %}'">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </div>
+{% else %}
+           <div class="navbar-auth-buttons" id="loggedOutState">
+         <button class="navbar-login" onclick="location.href='{% url 'login' %}'">
+  Login
+</button>
+
+          <button class="navbar-register" onclick="location.href='{% url 'register' %}'">Register</button>
+      	</div>
+      {% endif %}   
+   
+
+    </div>
+    </header>
+ </div>
+  {% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'success' %}
+            <br><br><br>
+            <div id="notification-success" class="notification success" style="display: flex;">
+                <span>{{ message }}</span>
+                <button class="close-btn" onclick="closeNotification('notification-success')">×</button>
+            </div>
+            <script>
+                showNotification('notification-success');
+            </script>
+        {% elif message.tags == 'error' %}
+            <div id="notification-error" class="notification error" style="display: flex;">
+                <span>{{ message }}</span>
+                <button class="close-btn" onclick="closeNotification('notification-error')">×</button>
+            </div>
+            <script>
+                showNotification('notification-error');
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+{% block content %}
+	
+{% endblock %}
+
+  <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CareerConnect</h3>
+                <p>Connecting talent with opportunity since 2023</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>For Job Seekers</h4>
+                <ul>
+                    <li><a href="#">Browse Jobs</a></li>
+                    <li><a href="#">Create Profile</a></li>
+                    <li><a href="#">Job Alerts</a></li>
+                    <li><a href="#">Career Advice</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>For Employers</h4>
+                <ul>
+                    <li><a href="#">Post a Job</a></li>
+                    <li><a href="#">Browse Candidates</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">HR Solutions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+<script>
+        function closeNotification(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function showNotification(id) {
+            const notification = document.getElementById(id);
+            notification.style.display = 'flex';
+            setTimeout(() => {
+                closeNotification(id);
+            }, 5000);
+        }
+    </script>
+
+
+</html>
+{% block scripts %}
+	
+{% endblock %}

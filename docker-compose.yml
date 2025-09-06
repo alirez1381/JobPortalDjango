@@ -1,0 +1,63 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    command: python manage.py runserver_plus 0.0.0.0:8000 --cert-file localhost.pem --key-file localhost-key.pem
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+      - es
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - ELASTICSEARCH_HOST=http://es:9200  # Django talks to container port
+
+  celery:
+    build: .
+    command: celery -A smartjobportal worker -l info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - es
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - ELASTICSEARCH_HOST=http://es:9200
+
+  celery-beat:
+    build: .
+    command: celery -A smartjobportal beat -l info
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+      - es
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - ELASTICSEARCH_HOST=http://es:9200
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.0
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9222:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+
+volumes:
+  es_data:

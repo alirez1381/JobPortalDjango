@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load cache %}
+
+
+{% block content %}
+	<main>
+ <div class="container">
+        <section class="hero">
+            <div class="image-wrapper">
+                <img src="{% static 'image/image.png' %}" alt="">
+                <div class="text-overlay">
+                    <p>Find Your Dream</p>
+                    <div class="buttons">
+                        <button class="employer" id="employerBtn">Employers</button>
+                        <button class="seeker" id="seekerBtn">Seekers</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+{% cache 300 homepage_jobs %}
+<section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search jobs..." value="{{ query|default:'' }}">
+</section>
+
+<section id="jobSection">
+    <section class="job-listings" id="jobListings">
+        {% include 'partials/job_cards.html' %}
+    </section>
+
+    <!-- Pagination controls -->
+    <div class="pagination" id="paginationControls">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}" class="pagination-link">Previous</a>
+        {% endif %}
+
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}" class="pagination-link">Next</a>
+        {% endif %}
+    </div>
+</section>
+{% endcache %}
+
+
+
+<br/>
+<br/>
+<br/>
+
+        <section class="cta">
+           <h2>Ready to find your next opportunity?</h2>
+           <button id="ctaRegister">Register Now</button>
+         </section>
+    </div>
+  </main>
+{% endblock %}
+{% block scripts %}
+	<script>
+const searchInput = document.getElementById('searchInput');
+const jobSection = document.getElementById('jobSection');
+
+let timeout = null;
+
+// Live search
+searchInput.addEventListener('input', function() {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+        fetchJobs(1); // always start at page 1 when searching
+    }, 300);
+});
+
+// Function to fetch jobs for given page and query
+function fetchJobs(page=1) {
+    const query = searchInput.value;
+    fetch(`?page=${page}&q=${encodeURIComponent(query)}`, {
+        headers: {'X-Requested-With': 'XMLHttpRequest'}
+    })
+    .then(response => response.text())
+    .then(html => {
+        jobSection.innerHTML = html;
+
+        // Re-bind pagination links after replacement
+        bindPaginationLinks();
+    });
+}
+
+// Bind click event to pagination links
+function bindPaginationLinks() {
+    document.querySelectorAll('.pagination-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const urlParams = new URLSearchParams(this.getAttribute('href').split('?')[1]);
+            const page = urlParams.get('page') || 1;
+            fetchJobs(page);
+        });
+    });
+}
+
+// Initial bind
+bindPaginationLinks();
+</script>
+
+
+{% endblock %}

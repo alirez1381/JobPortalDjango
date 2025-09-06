@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<main>
+  <div class="login-container">
+    <h2>Create Your Account</h2>
+
+    <form id="signupForm" method="post" novalidate>
+      {% csrf_token %}
+
+      <!-- Username -->
+      <div class="form-group">
+        <label for="username">Username:</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div style="color: red; font-size: 0.9em; margin-top: 4px;">
+            {{ form.username.errors.0 }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email:</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <div style="color: red; font-size: 0.9em; margin-top: 4px;">
+            {{ form.email.errors.0 }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password:</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+          <div style="color: red; font-size: 0.9em; margin-top: 4px;">
+            {{ form.password1.errors.0 }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password:</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+          <div style="color: red; font-size: 0.9em; margin-top: 4px;">
+            {{ form.password2.errors.0 }}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Role -->
+      {{ form.role }} <!-- hidden field, filled by JS -->
+      <div class="role-buttons">
+        <button type="button" class="role-btn" data-role="employer">Employer</button>
+        <button type="button" class="role-btn" data-role="seeker">Job Seeker</button>
+      </div>
+      {% if form.role.errors %}
+        <div style="color: red; font-size: 0.9em; margin-top: 4px;">
+          {{ form.role.errors.0 }}
+        </div>
+      {% endif %}
+
+      <!-- Submit -->
+      <button type="submit" class="sign-in-btn" id="submitBtn">
+        <span id="submitText">Register</span>
+      </button>
+
+      <br><br>
+      <a href="{% url 'google_signup_as_employer' %}">
+        Sign up as Employer with Google
+      </a>
+      <br><br>
+      <a href="{% url 'google_signup_as_seeker' %}">
+        Sign up as Seeker with Google
+      </a>
+
+      <!-- Non-field Errors (general form errors) -->
+      {% if form.non_field_errors %}
+        <div style="color: red; font-size: 0.95em; margin-top: 12px;">
+          {{ form.non_field_errors.0 }}
+        </div>
+      {% endif %}
+
+      <!-- Success Message -->
+      <div id="successMessage" style="display:none; color: green;">
+        ✅ Registration successful! Redirecting...
+      </div>
+
+    </form>
+  </div>
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+	<script>
+// signup.js
+(() => {
+  const form = document.getElementById('signupForm');
+  if (!form) return;
+
+  // Role controls: support both hidden input OR radio group rendered by Django
+  const roleButtons = form.querySelectorAll('.role-btn');
+  const roleInputs = form.querySelectorAll('input[name="role"]'); // hidden or radios
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Helper: set role value (handles hidden input or radios)
+  function setRoleValue(val) {
+    if (!roleInputs.length) return;
+    // If it's a hidden input (single), just set value
+    if (roleInputs.length === 1 && roleInputs[0].type === 'hidden') {
+      roleInputs[0].value = val;
+      return;
+    }
+    // Otherwise assume radios
+    roleInputs.forEach(r => { r.checked = (r.value === val); });
+  }
+
+  // Helper: get role value
+  function getRoleValue() {
+    if (!roleInputs.length) return '';
+    // Hidden input or RadioNodeList both expose .value on the form
+    const roleField = form.elements['role'];
+    return roleField && typeof roleField.value === 'string' ? roleField.value : '';
+  }
+
+  // Role button UI
+  roleButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      roleButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      setRoleValue(btn.dataset.role || '');
+    });
+  });
+
+
+
+})();
+
+
+    </script>
+{% endblock %}

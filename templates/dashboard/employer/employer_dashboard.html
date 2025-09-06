@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block statics %}
+	 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/employerdashboard.css' %}">
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<body>
+    <div class="employer-dashboard">
+        <div class="employer-container">
+            <h1 class="employer-title">
+                <i class="fas fa-briefcase"></i> Welcome back!
+            </h1>
+
+            <!-- Stats Section -->
+            <div class="employer-stats">
+                <div class="employer-stat-card employer-stat-applications">
+                    <div class="employer-stat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="employer-stat-content">
+                        <h3>Active Job Posts</h3>
+                        <p>{{ active_count }}</p>
+                    </div>
+                </div>
+                <div class="employer-stat-card employer-stat-pending">
+                    <div class="employer-stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="employer-stat-content">
+                        <h3>Expired Job Posts</h3>
+                        <p>{{ expired_count }}</p>
+                    </div>
+                </div>
+                <div class="employer-stat-card employer-stat-pending">
+                    <div class="employer-stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="employer-stat-content">
+                        <h3>Pending Job Posts</h3>
+                        <p>{{ pending_count }}</p>
+                    </div>
+                </div>
+                <div class="employer-stat-card employer-stat-accepted">
+                    <div class="employer-stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="employer-stat-content">
+                        <h3>Total Applications</h3>
+                        <p>{{ applications.count }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Posts Table -->
+            <div class="employer-section-title">
+                <i class="fas fa-list"></i> Your Job Posts
+            </div>
+
+            <div class="employer-card-body">
+                <table class="employer-table">
+                    <thead>
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Job Title</th>
+                            <th>Offer Status</th>
+                            <th>Submission Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for job in jobs %}
+                            <tr>
+                                <td>{{ job.company }}</td>
+                                <td>{{ job.title }}</td>
+                                <td>{{ job.contract_type|default:"N/A" }}</td>
+                                <td>{{ job.created_at|date:"Y-m-d" }}</td>
+                                <td>
+                                    <span class="employer-status-badge
+                                        {% if job.status == 'active' %}status-active
+                                        {% elif job.status == 'pending' %}status-pending
+                                        {% else %}status-expired{% endif %}">
+                                        {{ job.get_status_display }}
+                                    </span>
+                                </td>
+                                <td class="employer-actions">
+                                    <a href="{% url 'employer_job_edit' job.id %}" class="employer-btn-secondary">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </a>
+                                    <a href="{% url 'employer_job_delete' job.id %}"
+                                       class="employer-btn-danger">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                    <a href="{% url 'job-applications' job.id %}" class="employer-btn-primary">
+                                        <i class="fas fa-users"></i> View Applicants
+                                    </a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center">No job posts yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Create Job Button -->
+            <div class="text-end">
+                <a href="{% url 'employer_job_create' %}" class="employer-btn-primary">
+                    <i class="fas fa-plus-circle"></i> Create New Job
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+{% endblock %}

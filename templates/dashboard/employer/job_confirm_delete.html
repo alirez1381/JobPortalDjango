@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main style="display:flex; justify-content:center; align-items:center; height:80vh; background-color:#f9f9f9;">
+
+  <div style="background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.15); max-width:400px; text-align:center; font-family:sans-serif;">
+
+    <h2 style="margin-bottom:15px; color:#333;">Delete Job</h2>
+    <p style="margin-bottom:25px; font-size:16px; color:#555; line-height:1.5;">
+      Are you sure you want to delete the job posting "<strong>{{ object.title }}</strong>"?
+    </p>
+
+    <form method="post" style="display:flex; justify-content:center; gap:12px;">
+      {% csrf_token %}
+      <button type="submit"
+              style="background:#e63946; color:#fff; border:none; padding:12px 24px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; transition:background 0.3s;">
+        Delete
+      </button>
+      <a href="{% url 'employer_dashboard' %}"
+         style="background:#ccc; color:#333; text-decoration:none; padding:12px 24px; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; transition:background 0.3s;">
+        Cancel
+      </a>
+    </form>
+
+  </div>
+
+</main>
+{% endblock %}

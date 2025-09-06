@@ -1,0 +1,322 @@
+:root {
+    --primary: #4f46e5;
+    --primary-light: #6366f1;
+    --primary-very-light: #eef2ff;
+    --secondary: #10b981;
+    --secondary-light: #ecfdf5;
+    --dark: #1f2937;
+    --light: #f9fafb;
+    --gray: #9ca3af;
+    --border: #e5e7eb;
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Header Styles */
+.dashboard-header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Dashboard Styles */
+.employer-dashboard {
+    padding: 20px;
+}
+
+.employer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.employer-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+    .employer-title i {
+        color: var(--primary);
+        background: var(--primary-very-light);
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+.employer-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.employer-stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+    .employer-stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+.employer-stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.employer-stat-applications .employer-stat-icon {
+    background: var(--primary-very-light);
+    color: var(--primary);
+}
+
+.employer-stat-pending .employer-stat-icon {
+    background: #fff7ed;
+    color: #f97316;
+}
+
+.employer-stat-accepted .employer-stat-icon {
+    background: var(--secondary-light);
+    color: var(--secondary);
+}
+
+.employer-stat-content h3 {
+    font-size: 0.95rem;
+    color: var(--gray);
+    margin-bottom: 0.5rem;
+}
+
+.employer-stat-content p {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.employer-section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 2.5rem 0 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--dark);
+}
+
+    .employer-section-title i {
+        color: var(--primary);
+    }
+
+.employer-card-body {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.employer-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .employer-table thead {
+        background: var(--primary-very-light);
+    }
+
+    .employer-table th {
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: var(--dark);
+        border-bottom: 2px solid var(--border);
+    }
+
+    .employer-table tbody tr {
+        border-bottom: 1px solid var(--border);
+        transition: background 0.2s;
+    }
+
+        .employer-table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+    .employer-table td {
+        padding: 1rem;
+        color: var(--dark);
+    }
+
+.employer-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.employer-btn-primary, .employer-btn-secondary, .employer-btn-danger {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.employer-btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+    .employer-btn-primary:hover {
+        background: var(--primary-light);
+    }
+
+.employer-btn-secondary {
+    background: var(--secondary);
+    color: white;
+}
+
+    .employer-btn-secondary:hover {
+        background: #059669;
+    }
+
+.employer-btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+    .employer-btn-danger:hover {
+        background: #dc2626;
+    }
+
+.employer-status-badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status-active {
+    background: var(--secondary-light);
+    color: var(--secondary);
+}
+
+.status-pending {
+    background: #fffbeb;
+    color: #f59e0b;
+}
+
+.status-expired {
+    background: #fef2f2;
+    color: #ef4444;
+}
+
+.text-end {
+    text-align: right;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .employer-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .employer-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .employer-title {
+        font-size: 1.8rem;
+    }
+
+    .employer-section-title {
+        font-size: 1.3rem;
+    }
+
+    .employer-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+}

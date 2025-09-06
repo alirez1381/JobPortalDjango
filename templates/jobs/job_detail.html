@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block statics %}
+		<link rel="stylesheet" href="{% static 'css/job_detail.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="job-detail-container">
+    <div class="job-detail-card">
+        <div class="job-detail-header">
+            {% if job.image %}
+                <img src="{{ job.image.url }}" alt="{{ job.title }}" class="job-detail-image">
+            {% else %}
+                <img src="https://via.placeholder.com/600x300" alt="{{ job.title }}" class="job-detail-image">
+            {% endif %}
+
+            <h1 class="job-detail-title">{{ job.title }}</h1>
+
+            <div class="job-detail-company-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>{{ job.company }} - {{ job.location }}</span>
+            </div>
+
+            <div class="job-detail-meta">
+                <div class="job-detail-meta-item">
+                    <span class="job-detail-meta-icon">📝</span>
+                    <div>
+                        <strong>Contract Type:</strong> {{ job.contract_type|default:"Not specified" }}
+                    </div>
+                </div>
+                <div class="job-detail-meta-item">
+                    <span class="job-detail-meta-icon">💰</span>
+                    <div>
+                        <strong>Salary:</strong> {{ job.salary|default:"Negotiable" }}
+                    </div>
+                </div>
+                <div class="job-detail-meta-item">
+                    <span class="job-detail-meta-icon">📅</span>
+                    <div>
+                        <strong>Posted:</strong> {{ job.created_at|date:"F j, Y" }}
+                    </div>
+                </div>
+                <div class="job-detail-meta-item">
+                    <span class="job-detail-meta-icon">⏳</span>
+                    <div>
+                        <strong>Status:</strong> {{ job.get_status_display }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="job-detail-content">
+            <div class="job-detail-salary">
+                <div class="job-detail-salary-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div>
+                    <div>Salary Range</div>
+                    <div class="job-detail-salary-amount">{{ job.salary|default:"Not specified" }}</div>
+                </div>
+            </div>
+
+            <div class="job-detail-section-title">
+                <i class="fas fa-info-circle"></i> About the job
+            </div>
+            <p class="job-detail-description">
+                {{ job.description|linebreaks }}
+            </p>
+
+            {% if job.requirements %}
+            <div class="job-detail-section-title">
+                <i class="fas fa-list-ul"></i> Requirements
+            </div>
+            <ul class="job-detail-requirements">
+                {% for req in job.requirements.splitlines %}
+                    {% if req %}
+                        <li>{{ req }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <div class="job-detail-contact">
+                <div class="job-detail-contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <div>Company Contact</div>
+                    <div class="job-detail-contact-email">
+                        Email:
+                        {% if job.contact_email %}
+                            <a href="mailto:{{ job.contact_email }}">{{ job.contact_email }}</a>
+                        {% else %}
+                            <span>Not provided</span>
+                        {% endif %}
+                    </div>
+                    {% if job.website %}
+                        <div class="job-detail-contact-website">
+                            Website: <a href="{{ job.website }}" target="_blank">{{ job.website }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="job-detail-apply">
+            <button class="job-detail-apply-btn" onclick="location.href='{% url 'apply-to-job' job.id %}'">
+                <i class="fas fa-paper-plane"></i> Apply Now
+            </button>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+	<script>
+   document.addEventListener('DOMContentLoaded', function() {
+        // Animation for elements
+        const elements = document.querySelectorAll('.job-detail-title, .job-detail-meta-item, .job-detail-section-title, .job-detail-requirements li');
+
+        elements.forEach((element, index) => {
+            element.style.opacity = "0";
+            element.style.transform = "translateY(20px)";
+            element.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+
+            setTimeout(() => {
+                element.style.opacity = "1";
+                element.style.transform = "translateY(0)";
+            }, 100 + (index * 100));
+        });
+    });
+</script>
+{% endblock %}

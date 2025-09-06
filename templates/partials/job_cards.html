@@ -1,0 +1,17 @@
+{% for job in page_obj %}
+<div class="job-card">
+  <div class="job-info">
+    <small>Featured</small>
+    <h4>{{ job.title }}</h4>
+    <small>{{ job.company }} - {{ job.location }}</small>
+    <br>
+    <button  class="apply-btn" onclick="location.href='{%  url 'job_detail' job.id %}'">View</button>
+
+  </div>
+  {% if job.image %}
+    <img src="{{ job.image.url }}" alt="Company Logo" width="140">
+  {% endif %}
+</div>
+{% empty %}
+<p>No job listings available.</p>
+{% endfor %}
